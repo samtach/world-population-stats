@@ -1,1 +1,3 @@
-console.log("Add your visualizations here!");
+function updateYear(year) {
+    document.getElementById("yearDisplay").textContent = year;
+  }

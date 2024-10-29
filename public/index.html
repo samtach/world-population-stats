@@ -23,24 +23,23 @@
 
   <body>
     <header>
-      <h1><a href=".">TODO: Your project name</a></h1>
+      <h1><a href="." id="project-title">Historical World Population Statistics</a></h1>
 
       <p>
-        <strong>Team Members</strong>: [TODO] team member #1, team member #2,
-        team member #3, team member #4
+        <strong>Team Members</strong>: Liam Charles Reynolds, Sam Tacheny, Nathan Khuat
       </p>
     </header>
 
+    <main>
+    <label for="yearSlider">Select Year:</label>
+    <input type="range" id="yearSlider" min="1920" max="2024" value="2024" oninput="updateYear(this.value)">
+    <span id="yearDisplay">2024</span>
+    </main>
+
     <footer>
       <p>
-        <a href="https://gitlab.cs.washington.edu/cse442/24au/a3/a3-world-pop-stats"
-          >Repository</a
-        >
-        <br />
-        <a href="https://courses.cs.washington.edu/courses/cse442/24au/"
-          >CSE 442 Data Visualization</a
-        >
-        <br />
+        <a href="https://gitlab.cs.washington.edu/cse442/24au/a3/a3-world-pop-stats">Repository</a>
+        <a href="https://courses.cs.washington.edu/courses/cse442/24au/">CSE 442 Data Visualization</a>
         <a href="https://www.washington.edu">University of Washington</a>
       </p>
     </footer>

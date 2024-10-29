@@ -6,7 +6,7 @@
 
 body {
   padding: 64px 32px;
-  font: 18px/1.5 "Avenir", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  font: 24px/1.5 "Avenir", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
 }
 
 header,
@@ -16,15 +16,22 @@ footer {
 }
 
 header {
+  text-align: center;
   padding-bottom: 32px;
   border-bottom: 2px solid #ccc;
 }
 
-footer {
-  padding-top: 16px;
-  text-align: right;
+
+footer p {
+  display: flex;
+  justify-content: space-between; 
+  margin: 0;
 }
 
+footer p a {
+  text-decoration: underline;
+  color: #000;
+}
 h1 {
   margin-bottom: 32px;
   color: #492a7c;
@@ -32,4 +39,14 @@ h1 {
 
 a {
   text-decoration: none;
+}
+
+#project-title {
+  color: #42692f
+}
+
+#yearSlider {
+  margin: 20px 0;
+  width: 80%;
+  accent-color: #42692f;
 }
