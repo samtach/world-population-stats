@@ -1,5 +1,5 @@
 selected_countries = ["ABW", "AFE"]
-
+graph_mode = true
 render({
 	title: selected_countries.toString(),
 	data: { values: population_data},
@@ -13,7 +13,8 @@ render({
 			type: "temporal"
 		}, y: {
 			field: "Population",
-			type: "quantitative"
+			type: "quantitative",
+			scale: { type: (graph_mode ? "log" : "linear") }
 		}, color: {
 			field: "CountryCode",
 			type: "nominal"
