@@ -1,7 +1,7 @@
 selected_countries = ["ABW", "AFE"]
 
 render({
-	title: "TEST",
+	title: selected_countries.toString(),
 	data: { values: population_data},
 	mark: { type: "line" },
 	transform: [
@@ -14,6 +14,9 @@ render({
 		}, y: {
 			field: "Population",
 			type: "quantitative"
+		}, color: {
+			field: "CountryCode",
+			type: "nominal"
 		}
 	}
 })
