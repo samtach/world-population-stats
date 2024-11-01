@@ -6,15 +6,17 @@
     <!-- Uncomment if you want your page to NOT be indexed by search engines: -->
     <!-- <meta name="robots" content="none"> -->
     <link rel="stylesheet" href="style.css" />
-    <title>Starter repository</title>
+    <title>World Pop. Statistics</title>
 
     <!-- Uncomment if using d3: -->
     <!-- <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script> -->
 
     <!-- Uncomment if using Vega-Lite -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.13.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/6.7.0/d3.min.js"></script>
   </head>
 
   <!------------------------------------------------------------>
@@ -34,6 +36,9 @@
     <label for="yearSlider">Select Year:</label>
     <input type="range" id="yearSlider" min="1920" max="2024" value="2024" oninput="updateYear(this.value)">
     <span id="yearDisplay">2024</span>
+    <div id="vis"></div>
+    <script type="module" src="main.js"></script>
+    
     </main>
 
     <footer>
