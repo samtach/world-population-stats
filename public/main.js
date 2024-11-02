@@ -1,6 +1,11 @@
+var selected_year = 2020
+
 function updateYear(year) {
     document.getElementById("yearDisplay").textContent = year;
+    selected_year = year
   }
+
+  
 
   async function loadData() {
     const worldData = await fetch("https://vega.github.io/vega-datasets/data/world-110m.json").then(response => response.json());
@@ -36,8 +41,7 @@ function updateYear(year) {
       .then(data => data.filter(d => countries.includes(d["CountryCode"])));
   
     const graph_mode = true // toggle linear,log on graph
-    const selected_countries = ["ABW", "AFE"]
-    const selected_year = 2020
+    //const selected_countries = ["ABW", "AFE"]
 
     const chart = {
       hconcat: [
@@ -77,23 +81,38 @@ function updateYear(year) {
         },
   
         {
-          title: selected_countries.toString() + " Population(s) in " + selected_year,
+          title: " Population(s) in " + selected_year,
           data: { values: population_data},
           mark: { type: "bar" },
           transform: [
-            { filter: { field: "CountryCode", oneOf: selected_countries } },
+            {
+              lookup: 'CountryCode', 
+              from: 
+                {
+                  data: { values: regionID },
+                  key: 'alpha-3',
+                  fields: ['sub-region-code']
+                },
+              groupby: 'sub-region-code'
+            },
+            {
+              filter: { param: 'region'}
+            },
             { filter: { field: "Year", equal: selected_year } }
           ],
           width: 400,
           height: 400,
           encoding: {
             x: {
-              field: "Year",
-              type: "temporal"
+              field: "Country",
+              type: "nominal"
             }, y: {
               field: "Population",
               type: "quantitative",
               scale: { type: (graph_mode ? "log" : "linear") }
+            }, color: {
+              field: "CountryCode",
+              type: "nominal"
             }
           }
         }
