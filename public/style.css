@@ -9,6 +9,7 @@ body {
   font: 24px/1.5 "Avenir", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
 }
 
+
 header,
 footer {
   max-width: 90ex;
@@ -17,21 +18,30 @@ footer {
 
 header {
   text-align: center;
-  padding-bottom: 32px;
+  padding-bottom: 20px;
   border-bottom: 2px solid #ccc;
 }
 
 
+footer {
+  text-align: center;
+  padding: 7ch;
+  width: 100%;
+}
+
 footer p {
-  display: flex;
-  justify-content: space-between; 
   margin: 0;
+  padding: 20px;
+  border-top: 2px solid #ccc;
+  display: flex;
+  justify-content: space-evenly;
 }
 
 footer p a {
   text-decoration: underline;
   color: #000;
 }
+
 h1 {
   margin-bottom: 32px;
   color: #492a7c;
@@ -45,8 +55,58 @@ a {
   color: #42692f
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 20px;
+}
+
+#vis {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 50px;
+}
+
+
+label, #yearSlider, #yearDisplay {
+  display: inline-block;
+}
+
+#slider-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 20px;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
 #yearSlider {
-  margin: 20px 0;
-  width: 80%;
+  flex: 1;
+  min-width: 800px;
   accent-color: #42692f;
+}
+
+label[for="yearSlider"] {
+  white-space: nowrap;
+}
+
+.vega-bind {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.vega-bind select {
+  padding: 5px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 300px;
+  text-align: center;
 }

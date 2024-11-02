@@ -33,11 +33,15 @@
     </header>
 
     <main>
-    <label for="yearSlider">Select Year:</label>
-    <input type="range" id="yearSlider" min="1920" max="2024" value="2024" oninput="updateYear(this.value)">
-    <span id="yearDisplay">2024</span>
+    
     <div id="vis"></div>
     <script type="module" src="main.js"></script>
+
+    <div id="slider-container">
+      <label for="yearSlider">Select Year:</label>
+      <input type="range" id="yearSlider" min="1920" max="2024" value="2024" oninput="updateYear(this.value)">
+      <span id="yearDisplay">2024</span>
+    </div>
     
     </main>
 
