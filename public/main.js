@@ -44,7 +44,7 @@ async function loadData() {
   const reg_select = {
     name: 'region',
     select: { type: 'point', fields: ['sub-region-code'] },
-    value: { 'sub-region-code': 34 },
+    value: { 'sub-region-code': 21 },
     bind: {
       input: 'select', 
       options: regions.map(d => d[1]),
