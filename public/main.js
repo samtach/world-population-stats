@@ -53,8 +53,10 @@ async function loadData() {
     },
     on: {
       change: (event) => {
+        console.log(selected_country_codes.toString());
         selected_country_codes = event.items.map(item => item.value); // Get the selected values
         renderChart();
+        console.log(selected_country_codes.toString());
       }
     }
 };
