@@ -36,7 +36,7 @@ function updateYear(year) {
       .then(data => data.filter(d => countries.includes(d["CountryCode"])));
   
     const graph_mode = true // toggle linear,log on graph
-    const selected_countries = ["ABW", "AFE"]
+    const selected_countries = ["USA"]
     const selected_year = 2020
 
     const chart = {
@@ -88,8 +88,8 @@ function updateYear(year) {
           height: 400,
           encoding: {
             x: {
-              field: "Year",
-              type: "temporal"
+              field: "CountryCode",
+              type: "nominal"
             }, y: {
               field: "Population",
               type: "quantitative",
