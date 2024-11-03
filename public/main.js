@@ -1,11 +1,5 @@
-var selected_year = 2020 
-var selected_country_codes = []
-
-function updateYear(year) {
-  document.getElementById("yearDisplay").textContent = year;
-  selected_year = year
-  renderChart();
-}
+const width = 500
+const height = 500
 
 async function loadData() {
   const worldData = await fetch("https://vega.github.io/vega-datasets/data/world-110m.json").then(response => response.json());
@@ -24,18 +18,23 @@ async function loadData() {
 
   const regions = (() => {
     function uniqBy(a, key) {
-      const seen = {};
-      return a.filter(item => {
-        const k = key(item);
-        return seen.hasOwnProperty(k) ? false : (seen[k] = true);
-      });
+        const seen = {};
+        return a.filter(item => {
+            const k = key(item);
+            return seen.hasOwnProperty(k) ? false : (seen[k] = true);
+        });
     }
 
     const full_reg = regionID.map(d => [d["sub-region"], d["sub-region-code"]]);
-    const small_reg = uniqBy(full_reg, JSON.stringify).filter(d => d[0] !== null);
+    const small_reg = uniqBy(full_reg, JSON.stringify)
+        .filter(d => d[0] !== null);
+
+    small_reg.sort((a, b) => a[0].localeCompare(b[0]));
+
     small_reg.unshift(["None Selected", -1]);
     return small_reg;
-  })();
+})();
+  
 
   const population_data = await d3.csv("pop_data_2.csv", d3.autoType)
     .then(data => data.filter(d => countries.includes(d["CountryCode"])));
@@ -47,24 +46,44 @@ async function loadData() {
     select: { type: 'point', fields: ['sub-region-code'] },
     bind: {
       input: 'select', 
-      options: regions.filter(d => d[1] !== -1).map(d => d[1]), // Exclude "None Selected"
-      labels: regions.filter(d => d[1] !== -1).map(d => d[0]), // Exclude "None Selected"
+      options: regions.map(d => d[1]),
+      labels: regions.map(d => d[0]),
       name: 'Regions: ' 
-    },
-    on: {
-      change: (event) => {
-        console.log("onChange start" + selected_country_codes.toString());
-        selected_country_codes = event.items.map(item => item.value); // Get the selected values
-        renderChart();
-        console.log("onChange end" +selected_country_codes.toString());
-      }
     }
 };
+
+  const years = (() => { // array of subregion codes
+    function uniqBy(a, key) { // https://stackoverflow.com/questions/9229645/remove-duplicate-values-from-js-array
+      var seen = {};
+      return a.filter(function(item) {
+          var k = key(item);
+          return seen.hasOwnProperty(k) ? false : (seen[k] = true);
+      })
+    }
+    
+    const full_reg = population_data.map(d => d['Year'])
+    const small_reg = uniqBy(full_reg, JSON.stringify)
+    // small_reg.splice(0,0,["None Selected", -1]) // added unselected first element, might be a better way to do this
+    return small_reg
+  })();
+
+  const year_select = { // add year selection
+    name: 'year_select',
+    select: {type: 'point', fields: ['Year']},
+    bind: {
+      input: 'range',
+      options: years,
+      min: '1960',
+      max: '2020',
+      step: '1',
+      name: 'Year: '
+    }
+  };
 
   const chart = {
     hconcat: [
       {
-        mark: { type: "geoshape", stroke: "black", strokeWidth: 1 },
+        mark: { type: "geoshape", stroke: "black", strokeWidth: 1, fill: "#42692f"},
         data: { values: countriesData },
         transform: [
           {
@@ -79,8 +98,8 @@ async function loadData() {
         ],
         params: [reg_select],
         projection: { type: "naturalEarth1" },
-        width: 400,
-        height: 400,
+        width: width,
+        height: height,
         encoding: {
           opacity: {
             condition: { param: "region", value: 0.75 },
@@ -90,9 +109,10 @@ async function loadData() {
       },
 
       {
-        title: selected_country_codes.toString() + " Population(s) in " + selected_year,
+        title: " Population",
         data: { values: population_data},
-        mark: { type: "bar" },
+        mark: { type: "bar", fill: "#42692f" },
+        params: [year_select],
         transform: [
           {
             lookup: 'CountryCode', 
@@ -100,30 +120,44 @@ async function loadData() {
               {
                 data: { values: regionID },
                 key: 'alpha-3',
-                fields: ['sub-region-code']
+                fields: ['sub-region-code', 'name']
               },
             groupby: 'sub-region-code'
           },
           {
-            filter: { param: 'region'}
+            filter: { param: 'region'} // filter countries by region
           },
           {
-            filter: { field: "Year", equal: selected_year }
-          }
+            filter: { param: 'year_select' } // filter countries by year
+          },
+          // // filter to top 10 in region
+          // {
+          //   window: [{
+          //     op: 'rank',
+          //     as: 'rank',
+          //   }],
+          //   sort: [{field: 'Population', order: 'descending'}],
+          //   // groupby: 'sub-region-code'
+          // },
+          // {
+          //   filter: 'datum.rank <= 100'
+          // }
         ],
-        width: 400,
-        height: 400,
+        width: width,
+        height: height,
         encoding: {
-          x: {
-            field: "CountryCode",
-            type: "nominal"
-          }, y: {
+          y: {
+            field: 'name',
+            type: "nominal",
+            title: 'Country',
+            sort: {field: 'Population', order: 'descending'},
+          }, x: {
             field: "Population",
             type: "quantitative",
             scale: { type: (graph_mode ? "log" : "linear") }
           }
         }
-      }
+      },
     ]
   };
 

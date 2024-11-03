@@ -42,10 +42,6 @@ footer p a {
   color: #000;
 }
 
-h1 {
-  margin-bottom: 32px;
-  color: #492a7c;
-}
 
 a {
   text-decoration: none;
@@ -109,4 +105,22 @@ label[for="yearSlider"] {
   border-radius: 5px;
   width: 300px;
   text-align: center;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 500px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 5px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #42692f;
+  border-radius: 50%;
+  cursor: pointer;
 }
