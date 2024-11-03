@@ -12,7 +12,7 @@ async function loadData() {
   const topoIDs = countriesData.map(d => d.id);
 
   const regionID = await d3.csv("all.csv", d3.autoType)
-    .then(data => data.filter(d => topoIDs.includes(d["country-code"]) && d.name !== "Antarctica"));
+    .then(data => data.filter(d => topoIDs.includes(d["country-code"]) && d.name !== "Antarctica" && d.name !== 'Greenland'));
 
   const countries = regionID.map(d => d["alpha-3"]);
 
@@ -31,7 +31,7 @@ async function loadData() {
 
     small_reg.sort((a, b) => a[0].localeCompare(b[0]));
 
-    small_reg.unshift(["None Selected", -1]);
+    // small_reg.unshift(["None Selected", -1]);
     return small_reg;
 })();
   
@@ -44,6 +44,7 @@ async function loadData() {
   const reg_select = {
     name: 'region',
     select: { type: 'point', fields: ['sub-region-code'] },
+    value: { 'sub-region-code': 34 },
     bind: {
       input: 'select', 
       options: regions.map(d => d[1]),
@@ -130,18 +131,6 @@ async function loadData() {
           {
             filter: { param: 'year_select' } // filter countries by year
           },
-          // // filter to top 10 in region
-          // {
-          //   window: [{
-          //     op: 'rank',
-          //     as: 'rank',
-          //   }],
-          //   sort: [{field: 'Population', order: 'descending'}],
-          //   // groupby: 'sub-region-code'
-          // },
-          // {
-          //   filter: 'datum.rank <= 100'
-          // }
         ],
         width: width,
         height: height,
