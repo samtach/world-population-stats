@@ -1,5 +1,6 @@
 function updateYear(year) {
     document.getElementById("yearDisplay").textContent = year;
+    selected_year = year
   }
 
   async function loadData() {
@@ -35,9 +36,9 @@ function updateYear(year) {
     const population_data = await d3.csv("pop_data_2.csv", d3.autoType)
       .then(data => data.filter(d => countries.includes(d["CountryCode"])));
   
-    const graph_mode = true // toggle linear,log on graph
+    const graph_mode = false // toggle linear,log on graph
     const selected_countries = ["USA"]
-    const selected_year = 2020
+    var selected_year = 2020
 
     const chart = {
       hconcat: [
