@@ -71,6 +71,7 @@ async function loadData() {
   const year_select = { // add year selection
     name: 'year_select',
     select: {type: 'point', fields: ['Year']},
+    value: { 'Year': 2020 },
     bind: {
       input: 'range',
       options: years,
