@@ -111,7 +111,7 @@ async function loadData() {
       },
 
       {
-        title: " Population",
+        title: " Population of countries in selected region",
         data: { values: population_data},
         mark: { type: "bar", fill: "#42692f" },
         params: [year_select],
